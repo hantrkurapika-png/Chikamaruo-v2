@@ -1,1 +1,37 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستكشف الألوان</title>
+    <style>
+        body { font-family: sans-serif; background-color: #1a1a1a; color: #fff; text-align: center; padding: 20px; margin: 0; }
+        h1 { font-size: 1.5rem; margin-bottom: 5px; color: #00d4ff; }
+        p { font-size: 0.9rem; color: #aaa; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; padding: 10px; }
+        .box { height: 100px; border-radius: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: monospace; font-size: 0.8rem; transition: 0.3s; border: 1px solid rgba(255,255,255,0.1); font-weight: bold; }
+        .box:active { transform: scale(0.9); }
+    </style>
+</head>
+<body>
+    <h1>مستكشف الألوان 🎨</h1>
+    <p>اضغط على اللون لنسخ الكود</p>
+    <div class="grid" id="grid"></div>
+    <script>
+        const colors = ["#FF5733", "#C70039", "#900C3F", "#581845", "#FFC300", "#DAF7A6", "#1ABC9C", "#27AE60", "#2980B9", "#8E44AD", "#2C3E50", "#F39C12", "#D35400", "#FF00FF", "#00FF00", "#0000FF", "#FFFFFF", "#34495E"];
+        const grid = document.getElementById('grid');
+        colors.forEach(color => {
+            const div = document.createElement('div');
+            div.className = 'box';
+            div.style.backgroundColor = color;
+            div.style.color = (color === "#FFFFFF" || color === "#DAF7A6") ? "black" : "white";
+            div.innerText = color;
+            div.onclick = () => {
+                navigator.clipboard.writeText(color);
+                alert("تم نسخ الكود: " + color);
+            };
+            grid.appendChild(div);
+        });
+    </script>
+</body>
+</html>
